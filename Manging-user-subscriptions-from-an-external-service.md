@@ -33,126 +33,166 @@ Host: your-flask-app-url
 Authorization: Bearer YOUR_API_TOKEN
 ```
 
-## API Endpoints
+## Endpoints
 
-### 1. Add User
 
-**Endpoint:** `/api/add_user`
+### User Management
 
-**Method:** `POST`
+#### Create User
 
-**Description:** Adds a new user to the system.
-
-**Request Body:**
-
-```json
-{
-  "external_key": "unique_identifier",
-  "name": "User Name",
-  "email": "user@example.com"
-}
-```
-
-**Response:**
-
-- **Status 201:** User added successfully.
-- **Status 400:** Bad request if required fields are missing.
-
-**Example Request:**
-
-```http
-POST /api/add_user
-Host: your-flask-app-url
-Authorization: Bearer YOUR_API_TOKEN
-Content-Type: application/json
-
-{
-  "external_key": "42523",
-  "name": "Robert H",
-  "email": "test@example.com"
-}
-```
-
-### 2. Retrieve User Subscriptions
-
-**Endpoint:** `/api/user/<external_key>`
-
-**Method:** `GET`
-
-**Description:** Retrieves a user’s subscriptions and email history.
-
-**Response:**
-
-```json
-{
-  "id": 1,
-  "external_key": "42523",
-  "name": "Robert H",
-  "email": "test@example.com",
-  "subscriptions": [
+- **URL**: `/api/users`
+- **Method**: `POST`
+- **Description**: Creates a new user.
+- **Request Body**:
+  ```json
+  {
+    "external_key": "string",
+    "name": "string",
+    "email": "string"
+  }
+  ```
+- **Response**:
+  - **Success**: `201 Created`
+    ```json
     {
-      "email_list_id": 1,
-      "date_subscribed": "2024-08-28T12:00:00"
+      "message": "User added successfully"
     }
-  ],
-  "emails": [
+    ```
+  - **Error**: `400 Bad Request`
+    ```json
     {
-      "email_list_id": 1,
-      "date_sent": "2024-08-28T12:00:00"
+      "error": "External key, name, and email are required"
     }
-  ]
-}
-```
+    ```
 
-**Example Request:**
+#### Get User by External Key
 
-```http
-GET /api/user/42523
-Host: your-flask-app-url
-Authorization: Bearer YOUR_API_TOKEN
-```
+- **URL**: `/api/users/<external_key>`
+- **Method**: `GET`
+- **Description**: Retrieves user details by external key.
+- **Response**:
+  - **Success**: `200 OK`
+    ```json
+    {
+      "id": "integer",
+      "external_key": "string",
+      "name": "string",
+      "email": "string"
+    }
+    ```
+  - **Error**: `404 Not Found`
+    ```json
+    {
+      "error": "User not found"
+    }
+    ```
 
-### 3. Add Subscription
+#### Update User
 
-**Endpoint:** `/api/add_subscription/<external_key>/<int:email_list_id>`
+- **URL**: `/api/users/<external_key>`
+- **Method**: `PUT`
+- **Description**: Updates an existing user.
+- **Request Body**:
+  ```json
+  {
+    "external_key": "string",
+    "name": "string",
+    "email": "string"
+  }
+  ```
+- **Response**:
+  - **Success**: `200 OK`
+    ```json
+    {
+      "message": "User updated successfully"
+    }
+    ```
+  - **Error**: `400 Bad Request` or `404 Not Found`
+    ```json
+    {
+      "error": "External key, name, and email are required"
+    }
+    ```
 
-**Method:** `POST`
+### User Subscriptions
 
-**Description:** Adds a subscription for a user to an email list.
+#### Retrieve User Subscriptions
 
-**Response:**
+- **URL**: `/api/users/<external_key>/subscriptions`
+- **Method**: `GET`
+- **Description**: Retrieves all email lists and subscription status for a user.
+- **Response**:
+  - **Success**: `200 OK`
+    ```json
+    {
+      "id": "integer",
+      "external_key": "string",
+      "name": "string",
+      "subscriptions": [
+        {
+          "list_id": "integer",
+          "list_name": "string",
+          "subscribed": "boolean"
+        }
+      ]
+    }
+    ```
+  - **Error**: `404 Not Found`
+    ```json
+    {
+      "error": "User not found"
+    }
+    ```
 
-- **Status 201:** Subscription added successfully.
-- **Status 404:** User not found if the user does not exist.
+#### Add Subscription
 
-**Example Request:**
+- **URL**: `/api/users/<external_key>/subscriptions`
+- **Method**: `POST`
+- **Description**: Adds a subscription for a user.
+- **Request Body**:
+  ```json
+  {
+    "email_list_id": "integer"
+  }
+  ```
+- **Response**:
+  - **Success**: `201 Created`
+    ```json
+    {
+      "message": "Subscription added successfully"
+    }
+    ```
+  - **Error**: `400 Bad Request` or `404 Not Found`
+    ```json
+    {
+      "error": "Email list ID is required"
+    }
+    ```
 
-```http
-POST /api/add_subscription/42523/1
-Host: your-flask-app-url
-Authorization: Bearer YOUR_API_TOKEN
-```
+#### Remove Subscription
 
-### 4. Remove Subscription
-
-**Endpoint:** `/api/delete_subscription/<external_key>/<int:email_list_id>`
-
-**Method:** `DELETE`
-
-**Description:** Removes a subscription for a user from an email list.
-
-**Response:**
-
-- **Status 200:** Subscription removed successfully.
-- **Status 404:** User not found if the user does not exist.
-
-**Example Request:**
-
-```http
-DELETE /api/delete_subscription/42523/1
-Host: your-flask-app-url
-Authorization: Bearer YOUR_API_TOKEN
-```
+- **URL**: `/api/users/<external_key>/subscriptions`
+- **Method**: `DELETE`
+- **Description**: Removes a subscription for a user.
+- **Request Body**:
+  ```json
+  {
+    "email_list_id": "integer"
+  }
+  ```
+- **Response**:
+  - **Success**: `200 OK`
+    ```json
+    {
+      "message": "Subscription removed successfully"
+    }
+    ```
+  - **Error**: `400 Bad Request` or `404 Not Found`
+    ```json
+    {
+      "error": "Email list ID is required"
+    }
+    ```
 
 ## Error Handling
 
