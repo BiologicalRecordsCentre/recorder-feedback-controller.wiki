@@ -36,6 +36,27 @@ Authorization: Bearer YOUR_API_TOKEN
 ## Endpoints
 
 
+### Lists
+
+#### Get available lists
+
+- **URL**: `/api/lists`
+- **Method**: `GET`
+- **Description**: Retrieves details for all available lists
+- **Response**:
+  - **Success**: `200 OK`
+    ```json
+    {
+        "lists": [
+            {
+            "list_id": "integer",
+            "list_name": "string"
+            }
+        ]
+    }
+    ```
+
+
 ### User Management
 
 #### Create User
