@@ -49,8 +49,9 @@ Authorization: Bearer YOUR_API_TOKEN
     {
         "lists": [
             {
-            "list_id": "integer",
-            "list_name": "string"
+            "id": "integer",
+            "name": "string",
+            "description": "string"
             }
         ]
     }
@@ -153,6 +154,7 @@ Authorization: Bearer YOUR_API_TOKEN
         {
           "list_id": "integer",
           "list_name": "string",
+          "list_description": "string",
           "subscribed": "boolean"
         }
       ]
