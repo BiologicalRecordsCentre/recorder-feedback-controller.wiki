@@ -1,14 +1,14 @@
 ## Overview
 
-The Recorder Feedback Controller App provides an API for managing user subscriptions to feedback lists. This document explains how an external service can use the provided API to:
+The Recorder Feedback Controller App API allows external services to manage user subscriptions to feedback lists. This document explains how to:
 
 1. Add and manage users.
-2. Subscribe or unsubscribe users from email lists.
+2. Subscribe or unsubscribe users from feedback lists.
 3. Retrieve user information and subscription details.
 
 ## Base URL
 
-All API requests are made to the base URL of the Flask application. For example:
+All API requests are made to the base URL of the Flask application, such as:
 
 ```
 http://your-flask-app-url/api
@@ -20,7 +20,7 @@ Replace `http://your-flask-app-url` with the actual URL where your Flask app is 
 
 ### API Token Authentication
 
-For API requests, a token-based authentication is used. The token is configured in `SERVICE_API_TOKEN`.
+The API uses token-based authentication. The token is configured in `SERVICE_API_TOKEN`.
 
 - **Header Name:** `token`
 - **Token Value:** [Your API Token] (configured in `SERVICE_API_TOKEN`)
@@ -35,28 +35,26 @@ Authorization: Bearer YOUR_API_TOKEN
 
 ## Endpoints
 
-
 ### Lists
 
-#### Get available lists
+#### Get Available Lists
 
 - **URL**: `/api/lists`
 - **Method**: `GET`
-- **Description**: Retrieves details for all available lists
+- **Description**: Retrieves details for all available feedback lists.
 - **Response**:
   - **Success**: `200 OK`
     ```json
     {
-        "lists": [
-            {
-            "id": "integer",
-            "name": "string",
-            "description": "string"
-            }
-        ]
+      "lists": [
+        {
+          "id": "integer",
+          "name": "string",
+          "description": "string"
+        }
+      ]
     }
     ```
-
 
 ### User Management
 
@@ -142,7 +140,7 @@ Authorization: Bearer YOUR_API_TOKEN
 
 - **URL**: `/api/users/<external_key>/subscriptions`
 - **Method**: `GET`
-- **Description**: Retrieves all email lists and subscription status for a user.
+- **Description**: Retrieves all feedback lists and subscription status for a user.
 - **Response**:
   - **Success**: `200 OK`
     ```json
@@ -150,11 +148,11 @@ Authorization: Bearer YOUR_API_TOKEN
       "id": "integer",
       "external_key": "string",
       "name": "string",
-      "subscriptions": [
+      "lists": [
         {
-          "list_id": "integer",
-          "list_name": "string",
-          "list_description": "string",
+          "id": "integer",
+          "name": "string",
+          "description": "string",
           "subscribed": "boolean"
         }
       ]
@@ -175,7 +173,7 @@ Authorization: Bearer YOUR_API_TOKEN
 - **Request Body**:
   ```json
   {
-    "email_list_id": "integer"
+    "list_id": "integer"
   }
   ```
 - **Response**:
@@ -194,15 +192,9 @@ Authorization: Bearer YOUR_API_TOKEN
 
 #### Remove Subscription
 
-- **URL**: `/api/users/<external_key>/subscriptions`
+- **URL**: `/api/users/<external_key>/subscriptions/<list_id>`
 - **Method**: `DELETE`
 - **Description**: Removes a subscription for a user.
-- **Request Body**:
-  ```json
-  {
-    "email_list_id": "integer"
-  }
-  ```
 - **Response**:
   - **Success**: `200 OK`
     ```json
@@ -210,22 +202,22 @@ Authorization: Bearer YOUR_API_TOKEN
       "message": "Subscription removed successfully"
     }
     ```
-  - **Error**: `400 Bad Request` or `404 Not Found`
+  - **Error**: `404 Not Found`
     ```json
     {
-      "error": "Email list ID is required"
+      "error": "User not found"
     }
     ```
 
 ## Error Handling
 
-The API responds with standard HTTP error codes to indicate issues:
+The API uses standard HTTP error codes:
 
-- **400 Bad Request:** Missing or invalid data in the request.
-- **401 Unauthorized:** Invalid or missing authentication token.
-- **404 Not Found:** Resource (user or email list) does not exist.
-- **500 Internal Server Error:** Unexpected server error.
+- **400 Bad Request**: Missing or invalid data in the request.
+- **401 Unauthorized**: Invalid or missing authentication token.
+- **404 Not Found**: Resource (user or list) not found.
+- **500 Internal Server Error**: Unexpected server error.
 
 ## Data Format
 
-All API responses are in JSON format, and requests should also be sent in JSON format where applicable.
+All API requests and responses are in JSON format. 
