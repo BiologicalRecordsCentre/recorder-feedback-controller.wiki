@@ -56,6 +56,30 @@ Authorization: Bearer YOUR_API_TOKEN
     }
     ```
 
+
+#### Get Available Lists
+
+- **URL**: `/api/list/<list_id.`
+- **Method**: `GET`
+- **Description**: Retrieves details for all available feedback lists.
+- **Response**:
+  - **Success**: `200 OK`
+    ```json
+    {
+       "id": "integer",
+       "name": "string",
+       "description": "string"
+       "subscribers": [
+          {
+            "email": "string",
+            "external_key": "string",
+            "id": "integer",
+            "name": "String"
+           }
+        ]
+    }
+    ```
+
 ### User Management
 
 #### Create User
