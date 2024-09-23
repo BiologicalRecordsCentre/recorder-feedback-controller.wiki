@@ -59,7 +59,7 @@ Authorization: Bearer YOUR_API_TOKEN
 
 #### Get Available Lists
 
-- **URL**: `/api/list/<list_id.`
+- **URL**: `/api/lists/<list_id.`
 - **Method**: `GET`
 - **Description**: Retrieves details for all available feedback lists.
 - **Response**:
